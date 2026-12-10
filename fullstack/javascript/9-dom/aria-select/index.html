@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aria select example</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav role="tablist">
+        <button role="tab" id="tab1" aria-selected="true" aria-expanded="true" aria-controls="section-tab-one">Tab
+            1</button>
+        <button role="tab" id="tab2" aria-selected="false" aria-expanded="false" aria-controls="section-tab-two">Tab
+            2</button>
+        <button role="tab" id="tab3" aria-selected="false" aria-expanded="false" aria-controls="section-tab-three">Tab
+            3</button>
+    </nav>
+    <section id="section-tab-one" role="tabpanel" aria-labelledby="tab1">
+        <p>Texto 1</p>
+    </section>
+    <section id="section-tab-two" role="tabpanel" aria-labelledby="tab2" hidden>
+        <p>Texto 2</p>
+    </section>
+    <section id="section-tab-three" role="tabpanel" aria-labelledby="tab3" hidden>
+        <p>Texto 3</p>
+    </section>
+    <script src="index.js"></script>
+</body>
+
+</html>
