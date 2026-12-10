@@ -1,0 +1,63 @@
+/**
+* @license
+*
+* Font Family: Satoshi
+* Designed by: Deni Anggara
+* URL: https://www.fontshare.com/fonts/satoshi
+* © 2026 Indian Type Foundry
+*
+* Satoshi Bold 
+* Satoshi Medium 
+*
+*/
+@font-face {
+    font-family: 'Satoshi-Bold';
+    src: url('../assets/fonts/Satoshi-Bold.woff2') format('woff2'),
+        url('../assets/fonts/Satoshi-Bold.woff') format('woff'),
+        url('../assets/fonts/Satoshi-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Satoshi-Medium';
+    src: url('../assets/fonts/Satoshi-Medium.woff2') format('woff2'),
+        url('../assets/fonts/Satoshi-Medium.woff') format('woff'),
+        url('../assets/fonts/Satoshi-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-display: swap;
+    font-style: normal;
+}
+
+/**
+* @license
+*
+* Font Family: General Sans
+* Designed by: Frode Helland
+* URL: https://www.fontshare.com/fonts/general-sans
+* © 2026 Indian Type Foundry
+*
+* General Sans Regular 
+* General Sans Medium 
+*
+*/
+@font-face {
+    font-family: 'GeneralSans-Regular';
+    src: url('../assets/fonts/GeneralSans-Regular.woff2') format('woff2'),
+        url('../assets/fonts/GeneralSans-Regular.woff') format('woff'),
+        url('../assets/fonts/GeneralSans-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'GeneralSans-Medium';
+    src: url('../assets/fonts/GeneralSans-Medium.woff2') format('woff2'),
+        url('../assets/fonts/GeneralSans-Medium.woff') format('woff'),
+        url('../assets/fonts/GeneralSans-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-display: swap;
+    font-style: normal;
+}
