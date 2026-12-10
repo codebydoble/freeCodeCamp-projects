@@ -1,0 +1,121 @@
+/**
+ * You should have a getBookmarks function that returns the bookmarks array stored in the local storage. If the bookmarks key has not been set yet, or it doesn't contain a valid array with bookmarks, the getBookmarks function should return an empty array.
+ * @param {string} key bookmarks
+ * @returns {Array|null} the bookmarks array stored in the local storage. If the bookmarks key has not been set yet, or it doesn't contain a valid array with bookmarks, the getBookmarks function should return an empty array.
+ */
+const getBookmarks = (key) => {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || []
+  } catch (error) {
+    return []
+  }
+}
+
+/**
+ *
+ * @param {string} key
+ * @param {string} value
+ * @returns {void}
+ */
+const writeStorage = (key, value) => {
+  try {
+    localStorage.setItem(key, value)
+  } catch (error) {}
+}
+
+const init = () => {
+  const mainSection = document.getElementById("main-section")
+  const currentCategory = document.getElementById("category-dropdown")
+  const viewCategory = document.getElementById("view-category-button")
+  const addBookmarkForm = document.getElementById("add-bookmark-button")
+  const formSection = document.getElementById("form-section")
+  const categoryTitle = document.querySelectorAll(".category-name")
+  const goBack = document.getElementById("close-form-button")
+  const addBookmark = document.getElementById("add-bookmark-button-form")
+  const bookmarkSection = document.getElementById("bookmark-list-section")
+  const categoryList = document.getElementById("category-list")
+  const closeList = document.getElementById("close-list-button")
+  const deleteBookmark = document.getElementById("delete-bookmark-button")
+  const abort = new AbortController()
+  const { signal } = abort
+  const bookmarks = getBookmarks("bookmarks")
+
+  //TODO Show Bookmark Form
+  addBookmarkForm?.addEventListener(
+    "click",
+    () => {
+      const category = currentCategory.value
+      const title = formSection.querySelector(".category-name")
+      title.textContent = `${category.slice(0, 1).toUpperCase()}${category.slice(1)}`
+      mainSection.classList.toggle("hidden")
+      formSection.classList.toggle("hidden")
+    },
+    { signal },
+  )
+
+  //TODO Create new bookmark
+  addBookmark?.addEventListener(
+    "click",
+    () => {
+      const category = currentCategory.value
+      const name = formSection.querySelector("#name")?.value
+      const url = formSection.querySelector("#url")?.value
+      const id = `${name.trim().toLowerCase().split(" ").join("-")}-${Date.now()}`
+      if (!name.trim()) {
+        alert("Please write a bookmark name")
+        return
+      }
+      if (!url.trim()) {
+        alert("Please write an url")
+        return
+      }
+      bookmarks.push({ name, category, url })
+      writeStorage("bookmarks", JSON.stringify(bookmarks))
+    },
+    { signal },
+  )
+
+  //TODO Go back form section
+  goBack?.addEventListener(
+    "click",
+    () => {
+      // reset elements
+      const name = formSection.querySelector("#name")?.value
+      const url = formSection.querySelector("#url")?.value
+      name.value = ""
+      url.value = ""
+      // change views
+      mainSection.classList.toggle("hidden")
+      formSection.classList.toggle("hidden")
+    },
+    { signal },
+  )
+
+  //TODO View category
+  viewCategory?.addEventListener(
+    "click",
+    () => {
+      const categoryName = currentCategory.value
+      const title = bookmarkSection.querySelector(".category-name")
+      title.textContent = `${categoryName.slice(0, 1).toUpperCase()}${categoryName.slice(1)}`
+      mainSection.classList.toggle("hidden")
+      bookmarkSection.classList.toggle("hidden")
+    },
+    { signal },
+  )
+
+  //TODO Close bookmark list
+  closeList?.addEventListener(
+    "click",
+    () => {
+      // reset elements
+      categoryList.value = ""
+      // change views
+      mainSection.classList.toggle("hidden")
+      bookmarkSection.classList.toggle("hidden")
+    },
+    { signal },
+  )
+}
+
+document.addEventListener("DOMContentLoaded", init, { once: true })

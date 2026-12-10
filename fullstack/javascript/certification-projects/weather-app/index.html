@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="description"
+        content="Experience Atmos: the elegant weather app for track temperature, humidity, pressure, and wind with a stunning dark-mode interface">
+    <meta name="author" content="Yoandy Doble Herrera | codebydoble">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Atmos - Weather App">
+    <meta property="og:url" content="https://www.freecodecamp.org/learn/javascript-v9/lab-weather-app/lab-weather-app">
+    <meta property="og:image"
+        content="https://www.freecodecamp.org/learn/javascript-v9/lab-weather-app/lab-weather-app">
+    <meta property="og:description"
+        content="Experience Atmos: the elegant weather app for track temperature, humidity, pressure, and wind with a stunning dark-mode interface">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Atmos - Weather App">
+    <meta name="twitter:site" content="@YoandyDoble">
+    <meta name="twitter:description"
+        content="Experience Atmos: the elegant weather app for track temperature, humidity, pressure, and wind with a stunning dark-mode interface">
+    <meta name="twitter:image"
+        content="https://www.freecodecamp.org/learn/javascript-v9/lab-weather-app/lab-weather-app">
+    <meta name="twitter:image:alt"
+        content="Atmos weather app: track temperature, humidity, pressure, and wind with a stunning dark-mode interface">
+    <meta name="robots" content="index,follow">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicons/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicons/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="57x57" href="./assets/favicons/apple-touch-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="./assets/favicons/apple-touch-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="./assets/favicons/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="./assets/favicons/apple-touch-icon-76x76.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="./assets/favicons/apple-touch-icon-96x96.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="./assets/favicons/apple-touch-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="./assets/favicons/apple-touch-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="./assets/favicons/apple-touch-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="./assets/favicons/apple-touch-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicons/apple-touch-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/favicons/android-icon-192x192.png">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="./styles/styles.css">
+    <title>Atmos - Weather App</title>
+</head>
+
+<body>
+    <div class="page-container">
+        <!-- HEADER -->
+        <header class="page-header">
+            <h1 class="page-header__title">ATMOS</h1>
+            <label class="theme-toggle">
+                <input type="checkbox" id="theme-switch" class="theme-toggle__input"
+                    aria-label="Switch between light and dark theme">
+                <span class="theme-toggle__track">
+                    <span class="theme-toggle__thumb">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+                            <path
+                                d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path
+                                d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" />
+                        </svg>
+                    </span>
+                </span>
+            </label>
+        </header>
+
+        <main class="main-content">
+            <!-- SEARCH SECTION -->
+            <section class="search-section">
+                <h2 class="search-section__title">Find your weather</h2>
+                <form id="searchForm" class="search-form">
+                    <div class="search-form__input-wrapper">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="search-form__icon" aria-hidden="true">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+                            <path d="M21 21l-6 -6" />
+                        </svg>
+                        <input type="text" name="inp-search" id="searchInput" class="search-form__input"
+                            placeholder="Try Paris or New York" aria-label="Search weather cities">
+                        <button type="reset" id="resetButton" class="search-form__button--reset"
+                            aria-label="Clear search" title="Clear text entered">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" aria-hidden="true">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M18 6l-12 12" />
+                                <path d="M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                    <button type="submit" id="submitButton" class="search-form__button--submit"
+                        aria-label="Search button" title="Get weather to track humidity, pressure, and UV">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                            <path
+                                d="M4.698 4.034l16.302 7.966l-16.302 7.966a.503 .503 0 0 1 -.546 -.124a.555 .555 0 0 1 -.12 -.568l2.468 -7.274l-2.468 -7.274a.555 .555 0 0 1 .12 -.568a.503 .503 0 0 1 .546 -.124" />
+                            <path d="M6.5 12h14.5" />
+                        </svg>
+                    </button>
+                </form>
+            </section>
+
+            <!-- SELECT SECTION -->
+            <section class="select-section">
+                <h2 class="search-section__title">Get Weather</h2>
+                <form id="selectForm" class="select-form" role="search">
+                    <select name="weather-list" id="weatherSelect" class="select-form__control">
+                        <option value="" selected disabled>&nbsp;</option>
+                        <option value="new york">New York</option>
+                        <option value="los angeles">Los Angeles</option>
+                        <option value="chicago">Chicago</option>
+                        <option value="paris">Paris</option>
+                        <option value="tokyo">Tokyo</option>
+                        <option value="london">London</option>
+                    </select>
+                    <button type="submit" id="get-weather-btn" class="search-form__button--submit">Get Weather</button>
+                </form>
+            </section>
+
+            <!-- WEATHER DATA SECTION -->
+            <section class="weather-data">
+                <!-- Hero Card -->
+                <article class="weather-card weather-hero" aria-live="polite">
+                    <!-- Empty State -->
+                    <p id="empty-state-msg" class="weather-hero__empty-msg">Search a city to see conditions</p>
+
+                    <!-- Error State -->
+                    <div id="error-state" class="weather-hero__error hidden">
+                        <p id="error-message">Something went wrong</p>
+                        <button id="retry-button" class="search-form__button--submit"
+                            style="padding: var(--space-xs) var(--space-md); font-size: 0.9rem;">Retry</button>
+                    </div>
+
+                    <!-- Data Content -->
+                    <h2 class="weather-hero__city hidden" id="city"></h2>
+                    <div class="weather-hero__temp hidden" id="main-temperature"></div>
+                    <div class="weather-hero__condition hidden">
+                        <img id="weather-icon" class="weather-hero__icon" src="" alt="">
+                        <p id="condition"></p>
+                    </div>
+                    <p class="weather-hero__feels-like hidden" id="feels-like"></p>
+                </article>
+
+                <!-- Live Region for Screen Readers (Concise) -->
+                <div id="live-status" class="sr-only" aria-live="polite" role="status"></div>
+
+                <!-- Details Grid -->
+                <div class="details-grid">
+                    <!-- Atmosphere -->
+                    <article class="weather-card atmosphere">
+                        <header class="weather-card__header">
+                            <h3 class="weather-card__title">Atmosphere</h3>
+                        </header>
+                        <div class="metrics-container">
+                            <div class="metric-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="metric-card__icon" aria-hidden="true">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path
+                                        d="M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546" />
+                                </svg>
+                                <div class="metric-card__content">
+                                    <span class="metric-card__label">Humidity</span>
+                                    <span class="metric-card__value" id="humidity"></span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="metric-card__icon" aria-hidden="true">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M5.636 19.364a9 9 0 1 1 12.728 0" />
+                                    <path d="M16 9l-4 4" />
+                                </svg>
+                                <div class="metric-card__content">
+                                    <span class="metric-card__label">Pressure</span>
+                                    <span class="metric-card__value" id="pressure"></span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="metric-card__icon" aria-hidden="true">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+                                    <path
+                                        d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" />
+                                </svg>
+                                <div class="metric-card__content">
+                                    <span class="metric-card__label">Visibility</span>
+                                    <span class="metric-card__value" id="visibility"></span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="metric-card__icon" aria-hidden="true">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path
+                                        d="M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878" />
+                                </svg>
+                                <div class="metric-card__content">
+                                    <span class="metric-card__label">Weather</span>
+                                    <span class="metric-card__value" id="weather-main"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Exposure -->
+                    <article class="weather-card exposure">
+                        <header class="weather-card__header">
+                            <h3 class="weather-card__title">Exposure</h3>
+                        </header>
+                        <div class="metrics-container">
+                            <div class="metric-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="metric-card__icon" aria-hidden="true">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24" />
+                                    <path d="M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24" />
+                                    <path d="M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24" />
+                                </svg>
+                                <div class="metric-card__content">
+                                    <span class="metric-card__label">Wind</span>
+                                    <span class="metric-card__value" id="wind"></span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="metric-card__icon" aria-hidden="true">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M6 3v18" />
+                                    <path d="M6 11l12 -1v-4l-12 -1" />
+                                    <path d="M10 5.5v5" />
+                                    <path d="M14 6v4" />
+                                    <path d="M4 21h4" />
+                                </svg>
+                                <div class="metric-card__content">
+                                    <span class="metric-card__label">Wind Gust</span>
+                                    <span class="metric-card__value" id="wind-gust"></span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="metric-card__icon" aria-hidden="true">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path
+                                        d="M3.32 12.774l7.906 7.905c.427 .428 1.12 .428 1.548 0l7.905 -7.905a1.095 1.095 0 0 0 0 -1.548l-7.905 -7.905a1.095 1.095 0 0 0 -1.548 0l-7.905 7.905a1.095 1.095 0 0 0 0 1.548" />
+                                    <path d="M8 12h7.5" />
+                                    <path d="M12 8.5l3.5 3.5l-3.5 3.5" />
+                                </svg>
+                                <div class="metric-card__content">
+                                    <span class="metric-card__label">Direction</span>
+                                    <span class="metric-card__value" id="deg"></span>
+                                </div>
+                            </div>
+                            <div class="metric-card">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="metric-card__icon" aria-hidden="true">
+                                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                    <path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" />
+                                    <path d="M4 12a8 8 0 1 0 16 0a8 8 0 1 0 -16 0" />
+                                    <path d="M12 2l0 2" />
+                                    <path d="M12 20l0 2" />
+                                    <path d="M20 12l2 0" />
+                                    <path d="M2 12l2 0" />
+                                </svg>
+                                <div class="metric-card__content">
+                                    <span class="metric-card__label">Location</span>
+                                    <span class="metric-card__value" id="location"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="page-footer">
+        <p>&copy; Weather data by Weather freeCodeCamp. 2026</p>
+        <p>Made by Yoandy Doble Herrera. All rights reserved.</p>
+        <div class="page-footer__links">
+            <a href="https://x.com/YoandyDoble" target="_blank" rel="noopener noreferrer" class="page-footer__link"
+                aria-label="X profile (opens in new tab)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="page-footer__icon" aria-hidden="true">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0" />
+                    <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
+                </svg>
+            </a>
+            <a href="https://linkedin.com/in/yoandy-doble-herrera" target="_blank" rel="noopener noreferrer"
+                class="page-footer__link" aria-label="Linkedin profile (opens in new tab)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="page-footer__icon" aria-hidden="true">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path d="M8 11v5" />
+                    <path d="M8 8v.01" />
+                    <path d="M12 16v-5" />
+                    <path d="M16 16v-3a2 2 0 1 0 -4 0" />
+                    <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" />
+                </svg>
+            </a>
+            <a href="https://github.com/codebydoble" target="_blank" rel="noopener noreferrer" class="page-footer__link"
+                aria-label="Github profile (opens in new tab)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="page-footer__icon" aria-hidden="true">
+                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                    <path
+                        d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+                </svg>
+            </a>
+        </div>
+    </footer>
+
+    <script src="./scripts/script.js"></script>
+</body>
+
+</html>
