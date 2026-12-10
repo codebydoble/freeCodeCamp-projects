@@ -1,0 +1,50 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #111827;
+    --primary-color: #2563eb;
+}
+
+[data-theme="dark"] {
+    --bg-color: #0f172a;
+    --text-color: #f8fafc;
+    --primary-color: #3b82f6;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+[data-theme="dark"] button {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border: 2px solid var(--text-color);
+    border-radius: 4px;
+    color: antiquewhite;
+}
+
+[data-theme="dark"] button:hover {
+    background: #444;
+    color: antiquewhite;
+}
+
+button {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border: 2px solid #444;
+    border-radius: 4px;
+}
+
+button:hover {
+    background: #444;
+    color: antiquewhite;
+}
